@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:project_store/core/widget/customTextfeild.dart';
 import 'package:project_store/core/widget/vaildator.dart';
 import 'package:project_store/feature/Auth/cubit/aut_cubit.dart';
@@ -23,6 +26,7 @@ class _RegsiterPage extends State<RegsiterPage> {
   TextEditingController nationalcontroler = TextEditingController();
   TextEditingController gendercontroler = TextEditingController();
   TextEditingController profilecontroler = TextEditingController();
+
   @override
   void dispose() {
     // TODO: implement dispose
@@ -32,7 +36,7 @@ class _RegsiterPage extends State<RegsiterPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Login Page"), centerTitle: true),
+      appBar: AppBar(title: Text("regestier Page"), centerTitle: true),
 
       body: SingleChildScrollView(
         child: Column(
@@ -89,6 +93,14 @@ class _RegsiterPage extends State<RegsiterPage> {
               label: "national ID",
               hint: "entre nID",
             ),
+            Gap(2),
+            IconButton(
+              onPressed: () {
+                context.read<AutCubit>().addimage();
+              },
+              icon: Icon(Icons.camera_alt),
+            ),
+
             BlocConsumer<AutCubit, AutState>(
               listener: (context, state) {
                 if (state is AutregestState) {

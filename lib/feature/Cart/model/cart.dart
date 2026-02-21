@@ -17,7 +17,6 @@ class Cartproduct {
         "productId": productId,
         "quantity": quantity,
       },
-     
     );
 
     // print(fav.statusMessage);
@@ -38,12 +37,10 @@ class Cartproduct {
     // print(fav.data);
   }
 
-
   static Future<void> delcart({required String productId}) async {
     await dio.delete(
-      "https://elwekala.onrender.com/favorite",
+      "https://elwekala.onrender.com/cart/delete",
       data: {"nationalId": Authdata.currentUser, "productId": productId},
     );
   }
-
 }

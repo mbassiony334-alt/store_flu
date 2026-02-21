@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder, BlocProvider;
 import 'package:project_store/core/cardWidget/cardWidget.dart';
 import 'package:project_store/feature/Auth/model/Authdata.dart';
+import 'package:project_store/feature/Auth/view/screen/logain.dart';
 import 'package:project_store/feature/Cart/screen/cartpage.dart';
 import 'package:project_store/feature/favpage/screen/favPage.dart';
 import 'package:project_store/feature/pages/cubit/product_cubit.dart';
+import 'package:project_store/feature/pages/view/screen/profile.dart';
 
 class Homapage extends StatelessWidget {
   const Homapage({super.key});
@@ -14,7 +16,37 @@ class Homapage extends StatelessWidget {
     return BlocProvider(
       create: (context) => ProductCubit()..getDataCubit(),
       child: Scaffold(
-        appBar: AppBar(title: Text("welcome ${Authdata.currentUser!.name}")),
+        appBar: AppBar(
+          title: Text("welcome  ${Authdata.currentUser!.name}"),
+          leading: CircleAvatar(
+            backgroundImage: NetworkImage(
+              "${Authdata.currentUser!.profileImage}",
+            ),
+          ),
+
+          actions: [
+            PopupMenuButton(
+              onSelected: (value) {
+                value == "profile"
+                    ? Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => UserProfileScreen(),
+                        ),
+                      )
+                    : Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => loginPage()),
+                      );
+              },
+              itemBuilder: (context) => [
+                PopupMenuItem(value: "profile", child: Text("Profile")),
+                PopupMenuItem(value: "logain", child: Text("logain")),
+                // PopupMenuItem(value: "profile",child: Text("Profile"),)
+              ],
+            ),
+          ],
+        ),
 
         body: BlocBuilder<ProductCubit, ProductState>(
           builder: (context, state) {

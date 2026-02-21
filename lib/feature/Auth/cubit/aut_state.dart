@@ -5,6 +5,8 @@ sealed class AutState {}
 
 final class AutInitial extends AutState {}
 
+final class UpdateIMg extends AutState {}
+
 final class AutLoading extends AutState {}
 
 final class AutLogainState extends AutState {

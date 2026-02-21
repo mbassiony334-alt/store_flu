@@ -26,6 +26,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (context) => CartCubit()),
       ],
       child: MaterialApp(
+        debugShowCheckedModeBanner: false,
         home: RegsiterPage(),
         // Homapage()),
       ),
