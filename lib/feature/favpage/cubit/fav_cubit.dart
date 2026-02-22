@@ -14,6 +14,8 @@ class FavCubit extends Cubit<FavState> {
     emit(FavAddFav());
   }
 
+  
+
   getfavour() async {
     emit(Favloading());
 

@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart' show BlocBuilder, BlocProvider;
-import 'package:project_store/core/cardWidget/cardWidget.dart';
+
+import 'package:project_store/core/cardWidget/elctronic.dart';
 import 'package:project_store/feature/Auth/model/Authdata.dart';
 import 'package:project_store/feature/Auth/view/screen/logain.dart';
 import 'package:project_store/feature/Cart/screen/cartpage.dart';
+import 'package:project_store/feature/elctronicproduct/cubit/product_elct_cubit.dart';
 import 'package:project_store/feature/favpage/screen/favPage.dart';
-import 'package:project_store/feature/pages/cubit/product_cubit.dart';
+
 import 'package:project_store/feature/pages/view/screen/profile.dart';
 
-class Homapage extends StatelessWidget {
-  const Homapage({super.key});
+class Elctronicpage extends StatelessWidget {
+  const Elctronicpage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => ProductCubit()..getDataCubit(),
+      create: (context) => ProductElctCubit()..getCubit(),
       child: Scaffold(
         appBar: AppBar(
           title: Text("welcome  ${Authdata.currentUser!.name}"),
@@ -48,16 +50,16 @@ class Homapage extends StatelessWidget {
           ],
         ),
 
-        body: BlocBuilder<ProductCubit, ProductState>(
+        body: BlocBuilder<ProductElctCubit, ProductElctState>(
           builder: (context, state) {
-            if (state is ProductLoadding) {
+            if (state is ProductElctLoading) {
               return Center(child: CircularProgressIndicator());
             }
-            if (state is ProductSuccess) {
+            if (state is ProductElctSuccess) {
               return ListView.builder(
-                itemCount: state.list.length,
+                itemCount: state.prod.length,
                 itemBuilder: (context, ind) {
-                  return CardWidget(prod: state.list[ind]);
+                  return ElctronicWidget(prod: state.prod[ind]);
                 },
               );
             }

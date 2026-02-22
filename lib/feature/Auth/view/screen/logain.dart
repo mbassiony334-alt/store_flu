@@ -3,7 +3,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:project_store/core/widget/customTextfeild.dart';
 import 'package:project_store/feature/Auth/cubit/aut_cubit.dart';
-import 'package:project_store/feature/pages/view/screen/hompage.dart';
+import 'package:project_store/feature/pages/view/screen/Labpage.dart';
+import 'package:project_store/feature/pages/view/screen/mainpage.dart';
 
 class loginPage extends StatefulWidget {
   const loginPage({super.key});
@@ -58,7 +59,7 @@ class _loginPageState extends State<loginPage> {
 
                   Navigator.pushReplacement(
                     context,
-                    MaterialPageRoute(builder: (context) => Homapage()),
+                    MaterialPageRoute(builder: (context) => MainPge()),
                   );
                 }
               }
