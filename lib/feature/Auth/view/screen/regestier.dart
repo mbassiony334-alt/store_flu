@@ -1,13 +1,10 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:image_picker/image_picker.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:project_store/core/theme/app_theme.dart';
 import 'package:project_store/core/widget/customTextfeild.dart';
-import 'package:project_store/core/widget/vaildator.dart';
 import 'package:project_store/feature/Auth/cubit/aut_cubit.dart';
-
 import 'package:project_store/feature/Auth/view/screen/logain.dart';
 
 // ignore: camel_case_types
@@ -19,143 +16,222 @@ class RegsiterPage extends StatefulWidget {
 }
 
 class _RegsiterPage extends State<RegsiterPage> {
-  TextEditingController emailcontroler = TextEditingController();
-  TextEditingController passcontroler = TextEditingController();
-  TextEditingController namecontroler = TextEditingController();
-  TextEditingController phonecontroler = TextEditingController();
-  TextEditingController nationalcontroler = TextEditingController();
-  TextEditingController gendercontroler = TextEditingController();
-  TextEditingController profilecontroler = TextEditingController();
+  final TextEditingController emailcontroler = TextEditingController();
+  final TextEditingController passcontroler = TextEditingController();
+  final TextEditingController namecontroler = TextEditingController();
+  final TextEditingController phonecontroler = TextEditingController();
+  final TextEditingController nationalcontroler = TextEditingController();
+  final TextEditingController gendercontroler = TextEditingController();
 
   @override
   void dispose() {
-    // TODO: implement dispose
+    emailcontroler.dispose();
+    passcontroler.dispose();
+    namecontroler.dispose();
+    phonecontroler.dispose();
+    nationalcontroler.dispose();
+    gendercontroler.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("regestier Page"), centerTitle: true),
-
+      appBar: AppBar(title: const Text('REGISTER')),
       body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // ─── Header ──────────────────────────────────────────
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Create Account',
+                    style: GoogleFonts.poppins(
+                      fontSize: 28,
+                      fontWeight: FontWeight.w800,
+                      color: AppColors.white,
+                    ),
+                  ),
+                  const Gap(4),
+                  Text(
+                    'Join us and start shopping',
+                    style: GoogleFonts.poppins(
+                      fontSize: 14,
+                      color: AppColors.grey,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
             CustomTextField(
-              validator: (val) => MyValidators.displayNamevalidator(val),
               keyboardType: TextInputType.name,
               controller: namecontroler,
-              label: "name",
-              hint: "entre your name",
+              label: 'Full Name',
+              hint: 'Enter your name',
+              prefixIcon: Icons.person_outline,
             ),
             CustomTextField(
-              validator: (val) => MyValidators.emailValidator(val),
               keyboardType: TextInputType.emailAddress,
               controller: emailcontroler,
-              label: "Email",
-              hint: "entre your email",
+              label: 'Email',
+              hint: 'Enter your email',
+              prefixIcon: Icons.email_outlined,
             ),
             CustomTextField(
-              validator: (v) => MyValidators.passwordValidator(v),
               keyboardType: TextInputType.text,
               obscureText: true,
               controller: passcontroler,
-              label: "password",
-              hint: "entre passsword",
+              label: 'Password',
+              hint: 'Enter password',
+              prefixIcon: Icons.lock_outline,
             ),
-
             CustomTextField(
-              validator: (v) => MyValidators.phoneValidator(v),
-
               controller: phonecontroler,
               keyboardType: TextInputType.phone,
-              label: "phone",
-              hint: "entre your phone",
+              label: 'Phone',
+              hint: 'Enter your phone',
+              prefixIcon: Icons.phone_outlined,
             ),
-
-            // CustomTextField(
-            //   keyboardType: ,
-            //   controller: profilecontroler,
-            //   label: "profile",
-            //   hint: "file upload",
-            // ),
             CustomTextField(
               controller: gendercontroler,
-              label: "gender",
-              hint: "male / female",
+              label: 'Gender',
+              hint: 'male / female',
+              prefixIcon: Icons.wc_outlined,
             ),
-
             CustomTextField(
-              validator: (v) => MyValidators.nationalIdValidator(v),
-
               keyboardType: TextInputType.number,
               controller: nationalcontroler,
-              label: "national ID",
-              hint: "entre nID",
-            ),
-            Gap(2),
-            IconButton(
-              onPressed: () {
-                context.read<AutCubit>().addimage();
-              },
-              icon: Icon(Icons.camera_alt),
+              label: 'National ID',
+              hint: 'Enter national ID',
+              prefixIcon: Icons.badge_outlined,
             ),
 
+            // ─── Profile image picker ─────────────────────────────
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+              child: Row(
+                children: [
+                  Text(
+                    'Profile Photo:',
+                    style: GoogleFonts.poppins(
+                      color: AppColors.grey,
+                      fontSize: 13,
+                    ),
+                  ),
+                  const Gap(12),
+                  InkWell(
+                    onTap: () => context.read<AutCubit>().addimage(),
+                    borderRadius: BorderRadius.circular(50),
+                    child: Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: AppColors.orange, width: 1.5),
+                      ),
+                      child: const Icon(
+                        Icons.camera_alt_outlined,
+                        color: AppColors.orange,
+                        size: 22,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            const Gap(24),
+
+            // ─── Buttons ──────────────────────────────────────────
             BlocConsumer<AutCubit, AutState>(
               listener: (context, state) {
                 if (state is AutregestState) {
-                  if (state.regest["status"] == "error") {
+                  if (state.regest['status'] == 'error') {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        backgroundColor: Colors.red,
-                        content: Text(state.regest["message"]),
-                      ),
+                      SnackBar(content: Text(state.regest['message'])),
                     );
-                  } else if (state.regest["status"] == "success") {
+                  } else if (state.regest['status'] == 'success') {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        backgroundColor: Colors.green,
-                        content: Text(state.regest["message"]),
-                      ),
+                      SnackBar(content: Text(state.regest['message'])),
                     );
-
                     Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(builder: (context) => loginPage()),
+                      MaterialPageRoute(builder: (context) => const loginPage()),
                     );
                   }
                 }
               },
-
               builder: (context, state) {
-                AutCubit cubitData = BlocProvider.of<AutCubit>(context);
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    ElevatedButton(
-                      onPressed: () {
-                        cubitData.registerCubit(
-                          email: emailcontroler.text,
-                          password: passcontroler.text,
-                          name: namecontroler.text,
-                          phone: phonecontroler.text,
-                          nationalId: nationalcontroler.text,
-                          gender: gendercontroler.text,
-                        );
-                      },
-                      child: Icon(Icons.login_outlined),
-                    ),
-                    Gap(9),
-                    ElevatedButton(
-                      onPressed: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (context) => loginPage()),
-                        );
-                      },
-                      child: Text("Sign"),
-                    ),
-                  ],
+                final cubitData = BlocProvider.of<AutCubit>(context);
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // Primary register button — white bg, black text
+                      ElevatedButton.icon(
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.white,
+                          foregroundColor: AppColors.blackDeep,
+                          side: const BorderSide(
+                            color: AppColors.blackDeep,
+                            width: 1.5,
+                          ),
+                          shape: const StadiumBorder(),
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                        ),
+                        onPressed: () {
+                          cubitData.registerCubit(
+                            email: emailcontroler.text,
+                            password: passcontroler.text,
+                            name: namecontroler.text,
+                            phone: phonecontroler.text,
+                            nationalId: nationalcontroler.text,
+                            gender: gendercontroler.text,
+                          );
+                        },
+                        icon: const Icon(Icons.person_add_outlined),
+                        label: Text(
+                          'REGISTER',
+                          style: GoogleFonts.poppins(fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                      const Gap(12),
+                      // Go to login — outline style
+                      OutlinedButton(
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppColors.white,
+                          side: const BorderSide(
+                            color: AppColors.white,
+                            width: 1.5,
+                          ),
+                          shape: const StadiumBorder(),
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                        ),
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const loginPage(),
+                            ),
+                          );
+                        },
+                        child: Text(
+                          'ALREADY HAVE AN ACCOUNT? SIGN IN',
+                          style: GoogleFonts.poppins(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const Gap(32),
+                    ],
+                  ),
                 );
               },
             ),

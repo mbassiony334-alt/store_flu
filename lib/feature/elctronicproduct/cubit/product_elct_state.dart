@@ -8,7 +8,7 @@ final class ProductElctInitial extends ProductElctState {}
 final class ProductElctLoading extends ProductElctState {}
 
 final class ProductElctSuccess extends ProductElctState {
-  final List<ProductElctronic> prod;
+  final List<Elctronic> prod;
 
   ProductElctSuccess({required this.prod});
 }

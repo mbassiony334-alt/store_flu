@@ -9,6 +9,6 @@ class ProductElctCubit extends Cubit<ProductElctState> {
   ProductElctCubit() : super(ProductElctInitial());
   getCubit() async{
     emit(ProductElctLoading());
-    emit(ProductElctSuccess(prod:await Elctronic.getData()));
+    emit(ProductElctSuccess(prod:await ElctronicData.getData()));
   }
 }

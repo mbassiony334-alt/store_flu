@@ -1,16 +1,16 @@
 import 'package:dio/dio.dart';
 import 'package:project_store/feature/elctronicproduct/model/model.dart';
 
-class Elctronic {
+class ElctronicData {
   static Dio dio = Dio();
 
-  static Future<List<ProductElctronic>> getData() async {
+  static Future<List<Elctronic>> getData() async {
     var req = await dio.get(
-      "https://fakestoreapi.com/products/category/electronics",
+      "https://dummyjson.com/products/category/smartphones",
     );
-    List repo = req.data;
-    List<ProductElctronic> list = repo
-        .map((e) => ProductElctronic.fromJson(e))
+    List repo = req.data["products"];
+    List<Elctronic> list = repo
+        .map((e) => Elctronic.fromJson(e))
         .toList();
     return list;
   }
